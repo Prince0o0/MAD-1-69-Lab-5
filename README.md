@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # flutter_application_1
 
 A new Flutter project.
@@ -20,3 +21,6 @@ samples, guidance on mobile development, and a full API reference.
 # MAD-resume
 >>>>>>> f87b3704af855992a7ef38103b671946da6b7858
 # Lab-ch-04
+=======
+# MAD-1-69-Lab-5
+>>>>>>> a3c6f6fbd0584b5183ce9cba70313e1f94543ae3
