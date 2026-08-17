@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+// import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp()); // เราจะเพิ่ม runApp ที่นี่
@@ -21,64 +21,52 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
+  final List<String> entries = const ['A', 'B', 'C'];
+
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> contactData = [
+      {'name': 'สมชาย ใจดี', 'phone': '081-123-4567', 'icon': Icons.person},
+      {'name': 'สมหญิง รักงาน', 'phone': '082-987-6543', 'icon': Icons.build},
+      {'name': 'วิชัย มีสุข', 'phone': '083-555-1111', 'icon': Icons.movie},
+      // ... รายชื่อผู้ติดต่อเพิ่มเติม
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('ปฏิบัติการบทที่ 5 - Layouts'), // อัปเดต title
         backgroundColor: const Color.fromARGB(
           255,
-          228,
-          5,
-          5,
+          0,
+          112,
+          32,
         ), // เปลี่ยนสีตามต้องการ
       ),
-      body: Padding(
-        child: Row(
-          children: <Widget>[
-            Expanded(flex: 1, child: Container(color: Colors.red, height: 100)),
-            Expanded(flex: 2, child: Container(color: Colors.green, height: 100),),
-            Expanded(flex: 1,child: Container(color: Colors.blue, height: 100),
-            ),
-          ],
-        ),
 
-        // คง Padding ไว้สำหรับระยะห่างโดยรวม
-        padding: EdgeInsets.all(18.0),
-
-        // child: Row(
-        //   // Row สำหรับ Icon และ Text Column
-        //   children: <Widget>[
-        //     const Icon(Icons.account_circle, size: 50, color: Colors.indigo),
-        //     const SizedBox(width: 16),
-        //     Expanded(
-        //       // ห่อ Column ด้วย Expanded
-        //       child: Column(
-        //         crossAxisAlignment: CrossAxisAlignment.start,
-        //         mainAxisSize: MainAxisSize.min,
-        //         children: const <Widget>[
-        //           Text(
-        //             'Profile',
-        //             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        //           ),
-        //           SizedBox(height: 4), // เว้นวรรคระหว่าง title และ description
-        //           Text('Edit your profile details here'),
-        //         ],
-        //       ),
-        //     ), // สิ้นสุด Expanded
-        //   ],
-        // ),
-
-        // child: Row(
-        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly, // จัดวางไอเท็มในแนวนอนให้มีระยะห่างเท่ากัน
-        //   crossAxisAlignment:
-        //       CrossAxisAlignment.center ,
-        //   children: <Widget>[
-        //     Container(color: Colors.red, width: 50, height: 100),
-        //     Container(color: Colors.green, width: 100, height: 70),
-        //     Container(color: Colors.blue, width: 75, height: 150),
-        //   ],
-        // ),
+      body: Stack(
+        alignment:
+            Alignment.center, // จัดกึ่งกลาง children ที่ไม่ได้กำหนดตำแหน่ง
+        children: <Widget>[
+          // วิดเจ็ตล่างสุด (วาดก่อน)
+          Container(width: 200, height: 200, color: Colors.blue),
+          // วิดเจ็ตบนสุด (วาดสุดท้าย)
+          Positioned(
+            top: 80.0,
+            left: 5.0,
+            child: Container(width: 100, height: 100, color: Colors.red),
+          ),
+          // วิดเจ็ตกลาง
+          Positioned(
+            top: 10.0,
+            right: 10.0,
+            child: Container(width: 100, height: 100, color: Colors.green),
+          ),
+          // Text ก็ถูกจัดกึ่งกลางตาม alignment เริ่มต้นด้วย
+          const Text(
+            'Layered',
+            style: TextStyle(color: Colors.white, fontSize: 20),
+          ),
+        ],
       ),
     );
   }
